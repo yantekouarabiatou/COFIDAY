@@ -213,19 +213,19 @@
                                             <td>
                                                 <div class="d-flex align-items-center">
                                                     <div class="mr-2">
-                                                        @if($demande->user->photo)
-                                                            <img src="{{ asset('storage/' . $demande->user->photo) }}"
+                                                        @if($demande->user?->photo)
+                                                            <img src="{{ asset('storage/' . $demande->user?->photo) }}"
                                                                  class="rounded-circle" width="30" height="30" alt="Photo">
                                                         @else
                                                             <div class="avatar bg-primary text-white rounded-circle"
                                                                  style="width:30px;height:30px;line-height:30px;text-align:center;">
-                                                                {{ strtoupper(substr($demande->user->prenom, 0, 1) . substr($demande->user->nom, 0, 1)) }}
+                                                                {{ strtoupper(substr($demande->user?->prenom ?? "?", 0, 1) . substr($demande->user?->nom ?? "", 0, 1)) }}
                                                             </div>
                                                         @endif
                                                     </div>
                                                     <div>
-                                                        <strong>{{ $demande->user->prenom }} {{ $demande->user->nom }}</strong><br>
-                                                        <small class="text-muted">{{ $demande->user->email }}</small>
+                                                        <strong>{{ $demande->user?->prenom }} {{ $demande->user?->nom }}</strong><br>
+                                                        <small class="text-muted">{{ $demande->user?->email }}</small>
                                                     </div>
                                                 </div>
                                             </td>

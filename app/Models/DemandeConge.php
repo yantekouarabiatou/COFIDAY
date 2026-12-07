@@ -69,7 +69,7 @@ class DemandeConge extends Model
      */
     public function user()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class)->withTrashed();
     }
 
     public function typeConge()
@@ -98,7 +98,7 @@ class DemandeConge extends Model
 
     public function superieurHierarchique()
     {
-        return $this->belongsTo(User::class, 'superieur_hierarchique_id');
+        return $this->belongsTo(User::class, 'superieur_hierarchique_id')->withTrashed();
     }
 
     /**

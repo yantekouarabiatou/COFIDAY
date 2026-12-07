@@ -42,12 +42,12 @@ class DemandeAttestation extends Model
 
     public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'user_id');
+        return $this->belongsTo(User::class, 'user_id')->withTrashed();
     }
 
     public function validateur(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'valide_par');
+        return $this->belongsTo(User::class, 'valide_par')->withTrashed();
     }
 
     public function remisePar(): BelongsTo

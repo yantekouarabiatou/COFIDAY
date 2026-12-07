@@ -107,8 +107,8 @@
 
                                             @if($isAdmin)
                                                 <td>
-                                                    <strong>{{ $demande->user->prenom }} {{ $demande->user->nom }}</strong><br>
-                                                    <small class="text-muted">{{ $demande->user->poste->libelle ?? '' }}</small>
+                                                    <strong>{{ $demande->user?->prenom }} {{ $demande->user?->nom }}</strong><br>
+                                                    <small class="text-muted">{{ $demande->user?->poste?->libelle ?? '' }}</small>
                                                 </td>
                                             @endif
 
