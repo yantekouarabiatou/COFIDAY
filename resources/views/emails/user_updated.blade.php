@@ -46,7 +46,7 @@
 <div class="email-container">
 
     <div class="logo-container">
-        <img src="https://cofima.cc/wp-content/uploads/2020/09/logo-cofima-bon.jpg" class="logo">
+        <img src="https://cofima.cc/images/logo-cofima.jpg" class="logo">
     </div>
 
     <div class="header">Mise à jour de votre compte</div>

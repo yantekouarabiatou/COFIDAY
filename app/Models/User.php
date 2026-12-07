@@ -173,4 +173,13 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasMany(User::class, 'manager_id');
     }
+
+    /**
+     * Mail de réinitialisation avec sujet en français (le sujet anglais par
+     * défaut est filtré par l'antispam OVH).
+     */
+    public function sendPasswordResetNotification($token): void
+    {
+        $this->notify(new \App\Notifications\ResetPasswordFr($token));
+    }
 }

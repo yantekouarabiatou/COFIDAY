@@ -20,7 +20,7 @@
                     <!-- Logo (optional : remplace par ton vrai logo) -->
                     <tr>
                         <td align="center" style="padding-bottom:20px;">
-                            <img src="https://cofima.cc/wp-content/uploads/2020/09/logo-cofima-bon.jpg"
+                            <img src="https://cofima.cc/images/logo-cofima.jpg"
                                  alt="Cofima Logo" 
                                  style="max-width:140px;">
                         </td>

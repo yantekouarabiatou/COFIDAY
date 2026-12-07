@@ -62,7 +62,7 @@
 <div class="email-container">
 
     <div class="logo-container">
-        <img src="https://cofima.cc/wp-content/uploads/2020/09/logo-cofima-bon.jpg" alt="Logo COFIMA" class="logo">
+        <img src="https://cofima.cc/images/logo-cofima.jpg" alt="Logo COFIMA" class="logo">
     </div>
 
     <div class="header">

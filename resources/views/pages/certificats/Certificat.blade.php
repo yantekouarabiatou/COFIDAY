@@ -42,7 +42,7 @@
 
             {{-- Logo --}}
             <div style="text-align:center; margin-bottom:24px;">
-                <img src="https://cofima.cc/wp-content/uploads/2020/09/logo-cofima-bon.jpg"
+                <img src="https://cofima.cc/images/logo-cofima.jpg"
                      alt="COFIMA" style="max-width:130px; height:auto;">
             </div>
 

@@ -30,7 +30,7 @@
                     border-radius:6px; padding:28px; margin:24px 0; font-family: Arial, sans-serif;">
 
             <div style="text-align:center; margin-bottom:20px;">
-                <img src="https://cofima.cc/wp-content/uploads/2020/09/logo-cofima-bon.jpg"
+                <img src="https://cofima.cc/images/logo-cofima.jpg"
                      alt="COFIMA" style="max-width:120px; height:auto;">
             </div>
 
