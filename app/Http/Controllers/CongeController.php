@@ -941,16 +941,27 @@ class CongeController extends Controller
     //  TRAITER (admin / manager)
     // =========================================================================
 
+    /**
+     * Seul le supérieur hiérarchique désigné sur la demande (le manager du
+     * demandeur) peut la pré-approuver ou la refuser ; jamais le demandeur lui-même.
+     */
+    private function peutPreApprouver(DemandeConge $demande, User $user): bool
+    {
+        return (int) $demande->superieur_hierarchique_id === (int) $user->id
+            && (int) $demande->user_id !== (int) $user->id;
+    }
+
     public function traiter(Request $request, DemandeConge $demande)
     {
+        $user = Auth::user();
+
+        if (!$this->peutPreApprouver($demande, $user)) {
+            abort(403, 'Seul le manager du demandeur peut pré-approuver ou refuser cette demande.');
+        }
+
         DB::beginTransaction();
 
         try {
-            $user = Auth::user();
-
-            if (!$user->hasRole('admin') && !$user->hasRole('manager') && !$user->hasRole('directeur-general')) {
-                abort(403, 'Accès non autorisé');
-            }
 
             $request->validate([
                 'action'      => 'required|in:pre_approuve,refuse',
@@ -1623,9 +1634,8 @@ class CongeController extends Controller
 
         $demandes = DemandeConge::with(['user', 'typeConge'])
             ->where('statut', 'en_attente')
-            ->when($user->hasRole('manager'), function ($q) use ($user) {
-                $q->whereHas('user', fn($u) => $u->where('manager_id', $user->id));
-            })
+            ->where('superieur_hierarchique_id', $user->id)
+            ->where('user_id', '!=', $user->id)
             ->latest()
             ->paginate(20);
 
@@ -1640,6 +1650,7 @@ class CongeController extends Controller
     public function showPreApprobation($id)
     {
         $demande = DemandeConge::with(['user', 'typeConge'])->findOrFail($id);
+        abort_unless($this->peutPreApprouver($demande, Auth::user()), 403, 'Accès non autorisé');
         return view('pages.conges.pre-approbation-show', compact('demande'));
     }
 
@@ -1647,22 +1658,11 @@ class CongeController extends Controller
     {
         $demande = DemandeConge::findOrFail($id);
 
-        if ($demande->statut !== 'en_attente') {
-            return redirect()->route('conges.index')
-                ->with('info', 'Cette demande a déjà été traitée.');
-        }
+        // Même circuit que traiter() : contrôle du manager, historique et mails.
+        $request->merge([
+            'action' => $request->input('action') === 'pre_approuver' ? 'pre_approuve' : 'refuse',
+        ]);
 
-        if ($request->input('action') === 'pre_approuver') {
-            $demande->statut    = 'pre_approuve';
-            $demande->valide_par = auth()->id();
-            $demande->save();
-            return redirect()->route('conges.index')
-                ->with('success', 'Demande pré-approuvée avec succès.');
-        }
-
-        $demande->statut = 'refuse';
-        $demande->save();
-        return redirect()->route('conges.index')
-            ->with('success', 'Demande refusée.');
+        return $this->traiter($request, $demande);
     }
 }

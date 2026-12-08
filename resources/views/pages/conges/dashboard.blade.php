@@ -160,10 +160,11 @@ use App\Helpers\UserHelper;
                                             </td>
                                             <td>
                                                 <div class="btn-group">
+                                                    @if($demande->superieur_hierarchique_id == auth()->id() && auth()->id() !== $demande->user_id)
                                                     <form action="{{ route('conges.traiter', $demande) }}" method="POST" class="d-inline">
                                                         @csrf
-                                                        <input type="hidden" name="action" value="approuve">
-                                                        <button type="submit" class="btn btn-success btn-sm" title="Approuver">
+                                                        <input type="hidden" name="action" value="pre_approuve">
+                                                        <button type="submit" class="btn btn-success btn-sm" title="Pré-approuver">
                                                             <i class="fas fa-check"></i>
                                                         </button>
                                                     </form>
@@ -172,6 +173,7 @@ use App\Helpers\UserHelper;
                                                             title="Refuser">
                                                         <i class="fas fa-times"></i>
                                                     </button>
+                                                    @endif
                                                     <a href="{{ route('conges.show', $demande) }}"
                                                        class="btn btn-info btn-sm" title="Voir détails">
                                                         <i class="fas fa-eye"></i>

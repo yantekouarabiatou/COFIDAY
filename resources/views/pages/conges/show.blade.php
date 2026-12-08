@@ -94,7 +94,7 @@
                                 </a>
                             @endif
 
-                            @if(auth()->user()->hasAnyRole(['admin', 'manager', 'directeur-general']) && $demande->statut === 'en_attente')
+                            @if($demande->statut === 'en_attente' && $demande->superieur_hierarchique_id == auth()->id() && auth()->id() !== $demande->user_id)
                                 <div class="dropdown d-inline">
                                     <button class="btn btn-icon icon-left btn-success dropdown-toggle"
                                             type="button" id="actionDropdown" data-toggle="dropdown">
@@ -113,7 +113,7 @@
                                         <form action="{{ route('conges.traiter', $demande) }}" method="POST"
                                               class="d-inline refuse-form">
                                             @csrf
-                                            <input type="hidden" name="action" value="refuser">
+                                            <input type="hidden" name="action" value="refuse">
                                             <button type="button" class="dropdown-item refuse-btn">
                                                 <i class="fas fa-times text-danger"></i> Refuser
                                             </button>
